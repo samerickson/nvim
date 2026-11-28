@@ -19,14 +19,6 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 require 'options'
-require 'keymaps'
-require 'notes'
-require 'samerickson.terminal'
-
-local ok, module = pcall(require, 'private')
-if ok then
-    module.setup()
-end
 
 if not require('samerickson.utils').is_windows then
     require('vim._core.ui2').enable {}
@@ -48,6 +40,13 @@ vim.lsp.enable {
 }
 
 vim.cmd 'packadd nvim.undotree'
+require 'keymaps'
+require 'notes'
+
+local ok, module = pcall(require, 'private')
+if ok then
+    module.setup()
+end
 
 vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',

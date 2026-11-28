@@ -121,3 +121,15 @@ end
 
 vim.keymap.set('n', 'gx', handle_url, { desc = 'Open URL' })
 vim.keymap.set({ 'n', 'i', 'c' }, '<C-S-Insert>', '<C-R>+')
+
+vim.keymap.set({ 'n', 't', 'v', 'i', 'x' }, '<A-t>', function()
+    require('samerickson.terminal').toggle_float_terminal()
+end, { desc = 'Toggle terminal' })
+
+vim.keymap.set({ 'n' }, '<leader>gg', function()
+    require('samerickson.terminal').toggle_lazygit_float_terminal()
+end, { desc = 'Toggle terminal' })
+
+vim.keymap.set({ 'n', 'i', 'v', 'x', 't' }, '<C-/>', function()
+    require('samerickson.terminal').toggle_bottom_terminal()
+end, { desc = 'Toggle terminal' })
