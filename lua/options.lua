@@ -1,6 +1,8 @@
-vim.schedule(function()
-    vim.opt.clipboard = 'unnamedplus'
-end)
+vim.api.nvim_create_autocmd('UIEnter', {
+    callback = function()
+        vim.o.clipboard = 'unnamedplus'
+    end,
+})
 
 -- Use a default of 4 spaces for indentation
 vim.o.shiftwidth = 4
