@@ -47,6 +47,8 @@ vim.lsp.enable {
     'clangd',
 }
 
+vim.cmd 'packadd nvim.undotree'
+
 vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('samerickson-highlight-yank', { clear = true }),
