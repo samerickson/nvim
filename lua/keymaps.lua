@@ -9,6 +9,16 @@ map('n', '<leader>qq', '<cmd>qa<cr>', { desc = 'Quit All', silent = true })
 -- map('n', '<C-k>', '<C-w>k', { desc = 'Go to Upper Window' })
 -- map('n', '<C-l>', '<C-w>l', { desc = 'Go to Right Window' })
 
+-- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows in any modes
+map({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
+map({ 't', 'i' }, '<A-j>', '<C-\\><C-n><C-w>j')
+map({ 't', 'i' }, '<A-k>', '<C-\\><C-n><C-w>k')
+map({ 't', 'i' }, '<A-l>', '<C-\\><C-n><C-w>l')
+map({ 'n' }, '<A-h>', '<C-w>h')
+map({ 'n' }, '<A-j>', '<C-w>j')
+map({ 'n' }, '<A-k>', '<C-w>k')
+map({ 'n' }, '<A-l>', '<C-w>l')
+
 -- Resize window using <ctrl> arrow keys
 map('n', '<C-Up>', '<cmd>resize +2<cr>', { desc = 'Increase Window Height' })
 map('n', '<C-Down>', '<cmd>resize -2<cr>', { desc = 'Decrease Window Height' })
@@ -26,11 +36,11 @@ map('n', '<A-Down>', "<cmd>execute 'move .+' . v:count1<cr>==", { desc = 'Move D
 map('i', '<A-j>', "<cmd>execute 'move .+' . v:count1<cr><C-o>==", { desc = 'Move Down' })
 map('i', '<A-Down>', "<cmd>execute 'move .+' . v:count1<cr><C-o>==", { desc = 'Move Down' })
 
-vim.keymap.set('n', '<A-k>', '<cmd>move .-2<CR>==', { silent = true })
-vim.keymap.set('n', '<A-j>', '<cmd>move .+1<CR>==', { silent = true })
+map('n', '<A-k>', '<cmd>move .-2<CR>==', { silent = true })
+map('n', '<A-j>', '<cmd>move .+1<CR>==', { silent = true })
 
-vim.keymap.set('i', '<A-k>', '<Esc><cmd>move .-2<CR>==gi', { silent = true })
-vim.keymap.set('i', '<A-j>', '<Esc><cmd>move .+1<CR>==gi', { silent = true })
+map('i', '<A-k>', '<Esc><cmd>move .-2<CR>==gi', { silent = true })
+map('i', '<A-j>', '<Esc><cmd>move .+1<CR>==gi', { silent = true })
 
 map('v', '<A-j>', ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = 'Move Down' })
 map('v', '<A-k>', ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = 'Move Up' })
@@ -38,10 +48,6 @@ map('v', '<A-Down>', ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { de
 map('v', '<A-Up>', ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = 'Move Up' })
 
 map('i', '<C-Space>', '<C-x><C-o>', { desc = 'Trigger auto complete' })
-
--- Shell (like) mappings
-map('i', '<C-a>', '<C-o>^', { desc = 'Move to begining of text on line' })
-map('i', '<A-f>', '<A-w>', { desc = 'Move forward a word' })
 
 map('n', '<C-g>', function()
     local file = vim.fn.fnamemodify(vim.fn.expand '%', ':p:~:.'):gsub('\r', '')
@@ -95,7 +101,7 @@ map({ 'v', 'x' }, '<leader>t', function()
     require('samerickson.translate').translate_selection 'fr'
 end, { desc = 'Translate selection to French' })
 
-vim.keymap.set('n', '<leader>bh', function()
+map('n', '<leader>bh', function()
     for _, buf in ipairs(vim.api.nvim_list_bufs()) do
         if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted and vim.fn.bufwinid(buf) == -1 then
             vim.api.nvim_buf_delete(buf, { force = false })
@@ -119,8 +125,8 @@ local function handle_url()
     end
 end
 
-vim.keymap.set('n', 'gx', handle_url, { desc = 'Open URL' })
-vim.keymap.set({ 'n', 'i', 'c' }, '<C-S-Insert>', '<C-R>+')
+map('n', 'gx', handle_url, { desc = 'Open URL' })
+map({ 'n', 'i', 'c' }, '<C-S-Insert>', '<C-R>+')
 
 vim.keymap.set({ 'n', 't', 'v', 'i', 'x' }, '<A-t>', function()
     require('samerickson.terminal').toggle_float_terminal()
