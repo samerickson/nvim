@@ -54,7 +54,7 @@ vim.api.nvim_create_autocmd('VimEnter', {
         -- Git
         vim.keymap.set('n', '<leader>gs', '<cmd>FzfLua git_status<cr>', { desc = 'Status' })
         vim.keymap.set('n', '<leader>gS', '<cmd>FzfLua git_stash<cr>', { desc = 'Stash' })
-        vim.keymap.set('n', '<leader>gh', '<cmd>FzfLua git_hunks<cr>', { desc = 'Hunks' })
+        vim.keymap.set('n', '<leader>gH', '<cmd>FzfLua git_hunks<cr>', { desc = 'Hunks' })
         vim.keymap.set('n', '<leader>gr', '<cmd>FzfLua git_reflog<cr>', { desc = 'Reflog' })
         vim.keymap.set('n', '<leader>gc', '<cmd>FzfLua git_commits<cr>', { desc = 'Commits' })
         vim.keymap.set('n', '<leader>gl', '<cmd>FzfLua git_commits<cr>', { desc = 'Commits' })
