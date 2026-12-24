@@ -184,7 +184,7 @@ function M.toggle_bottom_terminal()
             vim.keymap.set('n', 'gf', function()
                 local f = vim.fn.findfile(vim.fn.expand '<cfile>', '**')
 
-                if f == '' then
+                if type(f) ~= 'string' or f == '' then
                     vim.notify('no file under cursor', vim.log.levels.WARN)
                 else
                     if vim.api.nvim_win_is_valid(state.bottom.source_win) then
